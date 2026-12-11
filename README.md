@@ -5,7 +5,7 @@ A clean, modern, and responsive **Language Translation Tool** web application bu
 It runs directly in any modern browser or on GitHub Pages with **zero build tools, zero npm dependencies, and zero API keys required**.
 
 > **Author:** Vaibhav Verma  
-> **Live Demo:** _Deploying via GitHub Pages..._
+> **Live Demo:** [https://vaibhavv0808.github.io/CodeAlpha_LanguageTranslationTool/](https://vaibhavv0808.github.io/CodeAlpha_LanguageTranslationTool/)
 
 ---
 
