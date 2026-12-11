@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="LinguaFlow — A fast, zero-dependency Language Translation Tool with Text-to-Speech and instant Copy, built for the CodeAlpha AI Internship (Task 1)."
+  />
+  <title>LinguaFlow — Language Translation Tool</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 8 6 6" />
+            <path d="m4 14 6-6 2-3" />
+            <path d="M2 5h12" />
+            <path d="M7 2h1" />
+            <path d="m22 22-5-10-5 10" />
+            <path d="M14 18h6" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>LinguaFlow</h1>
+          <p class="brand-subtitle">Instant Multilingual Translation &amp; Speech</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="internship-badge">CodeAlpha AI · Task 1</span>
+        <button
+          id="theme-toggle-btn"
+          class="icon-btn theme-btn"
+          type="button"
+          aria-label="Toggle dark mode"
+          title="Toggle color theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="translator-card" aria-label="Language translator workspace">
+      <!-- Language Selection Bar -->
+      <section class="language-bar" aria-label="Language selection">
+        <div class="lang-select-group">
+          <label for="source-lang" class="sr-only">Source Language</label>
+          <select id="source-lang" class="lang-select" aria-label="Source language"></select>
+        </div>
+
+        <button
+          id="swap-btn"
+          class="swap-btn"
+          type="button"
+          aria-label="Swap source and target languages"
+          title="Swap languages and text"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m17 2 4 4-4 4" />
+            <path d="M3 6h18" />
+            <path d="m7 22-4-4 4-4" />
+            <path d="M21 18H3" />
+          </svg>
+        </button>
+
+        <div class="lang-select-group">
+          <label for="target-lang" class="sr-only">Target Language</label>
+          <select id="target-lang" class="lang-select" aria-label="Target language"></select>
+        </div>
+      </section>
+
+      <!-- Dual Text Panels -->
+      <section class="panels-grid" aria-label="Translation input and output">
+        <!-- Source Panel -->
+        <div class="text-panel source-panel">
+          <div class="panel-header">
+            <span id="source-panel-label" class="panel-title">Source · English</span>
+            <button
+              id="clear-btn"
+              class="text-action-btn"
+              type="button"
+              aria-label="Clear source text"
+              title="Clear text"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+              <span>Clear</span>
+            </button>
+          </div>
+
+          <textarea
+            id="source-text"
+            class="source-textarea"
+            maxlength="500"
+            rows="6"
+            placeholder="Type or paste text to translate (up to 500 characters)..."
+            aria-label="Source text input"
+            spellcheck="true"
+          ></textarea>
+
+          <div class="panel-footer">
+            <button
+              id="speak-source-btn"
+              class="pill-btn"
+              type="button"
+              aria-label="Listen to source text"
+              aria-pressed="false"
+              title="Listen to source text"
+              disabled
+            >
+              <svg class="icon-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <span class="btn-label">Listen</span>
+            </button>
+
+            <span id="char-count" class="char-counter" aria-live="polite">0 / 500</span>
+          </div>
+        </div>
+
+        <!-- Target Panel -->
+        <div class="text-panel target-panel">
+          <div class="panel-header">
+            <span id="target-panel-label" class="panel-title">Target · Hindi</span>
+            <span id="translation-badge" class="translation-badge" aria-hidden="true">Ready</span>
+          </div>
+
+          <div
+            id="target-box"
+            class="output-box is-empty"
+            role="region"
+            aria-label="Translated text output"
+            aria-live="polite"
+            tabindex="0"
+          >
+            <p id="output-content" class="output-text">Translation will appear here...</p>
+          </div>
+
+          <div class="panel-footer">
+            <button
+              id="speak-target-btn"
+              class="pill-btn"
+              type="button"
+              aria-label="Listen to translated text"
+              aria-pressed="false"
+              title="Listen to translated text"
+              disabled
+            >
+              <svg class="icon-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <span class="btn-label">Listen</span>
+            </button>
+
+            <button
+              id="copy-btn"
+              class="pill-btn copy-btn"
+              type="button"
+              aria-label="Copy translated text"
+              title="Copy translation to clipboard"
+              disabled
+            >
+              <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+              <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span class="btn-label">Copy</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Status / Alert Message -->
+      <div
+        id="status-banner"
+        class="status-banner"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      >
+        <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" x2="12" y1="8" y2="12" />
+          <line x1="12" x2="12.01" y1="16" y2="16" />
+        </svg>
+        <span id="status-message"></span>
+      </div>
+
+      <!-- Primary Action Bar -->
+      <div class="action-bar">
+        <button id="translate-btn" class="translate-btn" type="button">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <svg class="btn-translate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 8 6 6" />
+            <path d="m4 14 6-6 2-3" />
+            <path d="M2 5h12" />
+            <path d="M7 2h1" />
+            <path d="m22 22-5-10-5 10" />
+            <path d="M14 18h6" />
+          </svg>
+          <span id="translate-btn-label">Translate</span>
+        </button>
+        <p class="shortcut-hint">Tip: Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to translate quickly</p>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>Built by Vaibhav Verma | CodeAlpha AI Internship</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
